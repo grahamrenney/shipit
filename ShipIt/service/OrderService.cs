@@ -1,42 +1,43 @@
 using ShipIt.model;
+using ShipIt.repository;
 
 namespace ShipIt.service;
 
 public class OrderService
 {
+    private readonly ICustomerRepository _customerRepo;
+    private readonly IOrderRepository _orderRepo;
+
+    public OrderService(ICustomerRepository customerRepo, IOrderRepository orderRepo)
+    {
+        _customerRepo = customerRepo;
+        _orderRepo = orderRepo;
+    }
+
     public Order CreateOrder(string customerEmail, List<OrderItem> items)
     {
-        var order = new Order
-        {
-            Id = Guid.NewGuid(),
-            CustomerEmail = customerEmail,
-            OrderItems = items,
-            Status = OrderStatus.Pending
-        };
+        var customer = _customerRepo.GetByEmail(customerEmail);
 
-        // Calculate the total price
-        decimal total = 0;
-        foreach (var item in items)
+        // Delegate the business logic to the domain object itself
+        var order = new Order(customerEmail, items);
+
+        if (customer.IsVip)
         {
-            total += item.UnitPrice * item.Quantity;
+            // this is done here because Order should not need to know about customer state
+            order.ApplyVipDiscount();
         }
-        order.TotalPrice = total;
 
-        // Save to database...
-        Console.WriteLine("Saving order " + order.Id);
+        _orderRepo.Save(order);
         return order;
     }
 
-    public void CancelOrder(Order order)
+    public void CancelOrder(Guid orderId)
     {
-        // Business rule: Can only cancel pending orders.
-        if (order.Status != OrderStatus.Pending)
-        {
-            throw new InvalidOperationException("Only pending orders can be cancelled.");
-        }
-        order.Status = OrderStatus.Cancelled;
-        
-        // Update database...
-        Console.WriteLine("Order " + order.Id + " cancelled.");
+        var order = _orderRepo.GetById(orderId);
+
+        // The service tells the order to cancel itself. The order enforces the rules.
+        order.Cancel();
+
+        _orderRepo.Save(order);
     }
 }

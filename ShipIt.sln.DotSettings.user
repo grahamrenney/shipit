@@ -1,0 +1,11 @@
+﻿<wpf:ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib"
+                        xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xml:space="preserve">
+	<s:String
+            x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=14be0537_002D69b7_002D4ff8_002Dba20_002Dbe5167658f8a/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from OrderServiceTests.cs #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;ProjectFile&gt;A0D1DF3A-F995-4F2B-A388-1F3C23944A90/f:OrderServiceTests.cs&lt;/ProjectFile&gt;
+&lt;/SessionState&gt;</s:String>
+    <s:String
+            x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=f28991bb_002D97b1_002D400f_002D9d8d_002Dcac162474d50/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from OrderServiceTests.cs" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;ProjectFile&gt;A0D1DF3A-F995-4F2B-A388-1F3C23944A90/f:OrderServiceTests.cs&lt;/ProjectFile&gt;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
