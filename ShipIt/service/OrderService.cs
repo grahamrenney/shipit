@@ -1,9 +1,13 @@
 using ShipIt.model;
+using ShipIt.repository;
 
 namespace ShipIt.service;
 
 public class OrderService
 {
+    private readonly ICustomerRepository _customerRepo;
+    private readonly IOrderRepository _orderRepo;
+
     public Order CreateOrder(string customerEmail, List<OrderItem> items)
     {
         var order = new Order
@@ -14,7 +18,8 @@ public class OrderService
             Status = OrderStatus.Pending
         };
 
-        // Calculate the total price
+        // --- Problem 1: Logic is scattered ---
+        // Calculate the initial total price
         decimal total = 0;
         foreach (var item in items)
         {
@@ -22,7 +27,17 @@ public class OrderService
         }
         order.TotalPrice = total;
 
-        // Save to database...
+        // --- Problem 2: The service is becoming bloated ---
+        // NEW: Apply VIP Discount Logic
+        var customer = _customerRepo.GetByEmail(customerEmail);
+        if (customer.IsVip && order.TotalPrice > 200)
+        {
+            // The service directly manipulates the Order's data
+            order.TotalPrice *= 0.90m;
+            Console.WriteLine("Applied 10% VIP discount!");
+        }
+
+        _orderRepo.Save(order);
         Console.WriteLine("Saving order " + order.Id);
         return order;
     }
